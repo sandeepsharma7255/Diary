@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>My Life Journey — Your Story, Your Legacy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #1E1E1E;
+  --card: #2A2A2A;
+  --card2: #333333;
+  --text: #F5F1E8;
+  --muted: #A89F8C;
+  --accent: #D4AF37;
+  --accent2: #B8943A;
+  --border: rgba(212,175,55,0.18);
+  --glow: rgba(212,175,55,0.12);
+  --danger: #E05252;
+  --success: #52C48A;
+  --nav-h: 64px;
+  --sidebar-w: 260px;
+  --radius: 14px;
+  --transition: 0.3s cubic-bezier(.4,0,.2,1);
+}
+body.sepia {
+  --bg: #2C2416; --card: #3A2F1E; --card2: #4A3B28;
+  --text: #F0E6CC; --muted: #B09870; --border: rgba(212,175,55,0.22);
+}
+body.night {
+  --bg: #101010; --card: #1A1A1A; --card2: #252525;
+  --text: #DDDDDD; --muted: #777777; --accent: #C8A020;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Merriweather', serif;
+  font-size: 14px;
+  min-height: 100vh;
+  transition: background var(--transition), color var(--transition);
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--card); }
+::-webkit-scrollbar-thumb { background: var(--accent2); border-radius: 3px; }
+
+/* ══════════ SPLASH SCREEN ══════════ */
+#splash {
+  position: fixed; inset: 0; z-index: 9999;
+  background: #141414;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 18px;
+  animation: splashOut 0.7s ease 2.5s forwards;
+}
+#splash .logo-big {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 6vw, 56px);
+  font-weight: 900;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-shadow: 0 0 40px rgba(212,175,55,0.5);
+}
+#splash .logo-sub {
+  font-size: 13px; color: var(--muted); letter-spacing: 4px; text-transform: uppercase;
+}
+#splash .spinner {
+  width: 40px; height: 40px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-top: 12px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes splashOut { to { opacity: 0; pointer-events: none; } }
+
+/* ══════════ AUTH SCREEN ══════════ */
+#auth-screen {
+  display: flex; min-height: 100vh;
+  align-items: center; justify-content: center;
+  background: var(--bg);
+  padding: 20px;
+}
+.auth-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 48px 40px;
+  width: 100%; max-width: 420px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(212,175,55,0.08);
+  animation: fadeUp 0.6s ease;
+}
+.auth-logo {
+  text-align: center; margin-bottom: 32px;
+}
+.auth-logo h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 900;
+  color: var(--accent);
+  letter-spacing: 1px;
+}
+.auth-logo p { color: var(--muted); font-size: 12px; margin-top: 6px; }
+.auth-tabs {
+  display: flex; gap: 2px;
+  background: var(--bg); border-radius: 10px; padding: 3px;
+  margin-bottom: 28px;
+}
+.auth-tab {
+  flex: 1; padding: 10px;
+  text-align: center; cursor: pointer;
+  border-radius: 8px; border: none;
+  background: transparent; color: var(--muted);
+  font-family: 'Merriweather', serif;
+  font-size: 13px; transition: all var(--transition);
+}
+.auth-tab.active {
+  background: var(--card2); color: var(--accent);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block; margin-bottom: 7px;
+  font-size: 12px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 12px 16px;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--text);
+  font-family: 'Merriweather', serif; font-size: 13px;
+  transition: border-color var(--transition);
+  outline: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--glow);
+}
+.form-group textarea { resize: vertical; min-height: 80px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; padding: 13px 24px;
+  border: none; border-radius: 10px; cursor: pointer;
+  font-family: 'Merriweather', serif; font-size: 13px;
+  font-weight: 700; transition: all var(--transition);
+  text-decoration: none; white-space: nowrap;
+}
+.btn-gold {
+  background: linear-gradient(135deg, #D4AF37, #B8943A);
+  color: #1a1a1a;
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,175,55,0.4); }
+.btn-outline {
+  background: transparent; color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.btn-outline:hover { background: var(--glow); }
+.btn-ghost {
+  background: var(--card2); color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-danger { background: var(--danger); color: white; }
+.btn-full { width: 100%; }
+.btn-sm { padding: 8px 16px; font-size: 12px; }
+.divider {
+  text-align: center; position: relative; margin: 20px 0;
+  color: var(--muted); font-size: 12px;
+}
+.divider::before, .divider::after {
+  content: ''; position: absolute;
+  top: 50%; width: calc(50% - 30px); height: 1px;
+  background: var(--border);
+}
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+.google-btn {
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; width: 100%; padding: 12px;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--text);
+  cursor: pointer; font-family: 'Merriweather', serif;
+  font-size: 13px; transition: all var(--transition);
+}
+.google-btn:hover { border-color: var(--accent); }
+.auth-switch { text-align: center; margin-top: 20px; color: var(--muted); font-size: 12px; }
+.auth-switch a { color: var(--accent); cursor: pointer; text-decoration: underline; }
+
+/* ══════════ MAIN APP ══════════ */
+#app { display: none; }
+#app.show { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ── TOP BAR ── */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--nav-h);
+  background: rgba(30,30,30,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 20px; gap: 16px;
+}
+.topbar-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 900;
+  color: var(--accent); letter-spacing: 1px;
+  flex-shrink: 0;
+}
+.topbar-search {
+  flex: 1; max-width: 400px; position: relative;
+}
+.topbar-search input {
+  width: 100%; padding: 9px 16px 9px 40px;
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 20px; color: var(--text);
+  font-family: 'Merriweather', serif; font-size: 12px;
+  outline: none; transition: border-color var(--transition);
+}
+.topbar-search input:focus { border-color: var(--accent); }
+.topbar-search .search-icon {
+  position: absolute; left: 12px; top: 50%;
+  transform: translateY(-50%); color: var(--muted);
+  font-size: 16px; pointer-events: none;
+}
+.topbar-right {
+  margin-left: auto; display: flex; align-items: center; gap: 12px;
+}
+.theme-btns { display: flex; gap: 4px; }
+.theme-btn {
+  padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--card2); cursor: pointer; font-size: 14px;
+  transition: all var(--transition); color: var(--text);
+}
+.theme-btn:hover, .theme-btn.active { border-color: var(--accent); background: var(--glow); }
+.topbar-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, #D4AF37, #B8943A);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; color: #1a1a1a; cursor: pointer;
+  border: 2px solid var(--accent); font-size: 14px;
+}
+.notif-btn {
+  background: none; border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px; cursor: pointer;
+  color: var(--muted); font-size: 16px; transition: all var(--transition);
+}
+.notif-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  position: fixed; top: var(--nav-h); left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  overflow-y: auto; z-index: 90;
+  padding: 20px 0;
+  transition: transform var(--transition);
+}
+.sidebar-profile {
+  padding: 0 20px 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.sidebar-avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, #D4AF37, #B8943A);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 700; color: #1a1a1a;
+  border: 2px solid var(--accent); margin-bottom: 10px;
+}
+.sidebar-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; font-weight: 700; color: var(--text);
+}
+.sidebar-uname { color: var(--muted); font-size: 12px; }
+.sidebar-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  margin-top: 12px;
+}
+.sidebar-stat {
+  background: var(--bg); border-radius: 8px; padding: 8px;
+  text-align: center;
+}
+.sidebar-stat .num {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; color: var(--accent); font-weight: 700;
+}
+.sidebar-stat .lbl { font-size: 10px; color: var(--muted); }
+.sidebar-section { padding: 0 12px 8px; }
+.sidebar-section-title {
+  font-size: 10px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 2px;
+  padding: 0 8px 8px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 12px; border-radius: 10px;
+  cursor: pointer; color: var(--muted);
+  transition: all var(--transition);
+  font-size: 13px; border: none; background: none;
+  width: 100%; text-align: left;
+}
+.nav-item .nav-icon { font-size: 18px; flex-shrink: 0; }
+.nav-item:hover { background: var(--glow); color: var(--text); }
+.nav-item.active {
+  background: linear-gradient(90deg, var(--glow), transparent);
+  color: var(--accent);
+  border-left: 2px solid var(--accent);
+}
+.nav-badge {
+  margin-left: auto; background: var(--accent);
+  color: #1a1a1a; font-size: 10px; font-weight: 700;
+  padding: 2px 6px; border-radius: 10px;
+}
+
+/* ── MAIN CONTENT ── */
+.main-content {
+  margin-left: var(--sidebar-w);
+  margin-top: var(--nav-h);
+  min-height: calc(100vh - var(--nav-h));
+  padding: 28px;
+  transition: margin var(--transition);
+}
+
+/* ── BOTTOM NAV (mobile) ── */
+.bottom-nav {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  padding: 8px 0;
+}
+.bottom-nav-inner {
+  display: flex; justify-content: space-around;
+}
+.bnav-item {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 3px; padding: 6px 12px; cursor: pointer;
+  color: var(--muted); font-size: 9px;
+  transition: color var(--transition); border: none; background: none;
+}
+.bnav-item .bicon { font-size: 22px; }
+.bnav-item.active { color: var(--accent); }
+
+/* ══════════ PAGE SECTIONS ══════════ */
+.page { display: none; animation: fadeUp 0.4s ease; }
+.page.active { display: block; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SECTION HEADER ── */
+.sec-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+}
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 700; color: var(--text);
+}
+.sec-title span { color: var(--accent); }
+
+/* ── CARDS ── */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+  transition: all var(--transition);
+}
+.card:hover { border-color: rgba(212,175,55,0.35); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+.card-gold {
+  background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(184,148,58,0.08));
+  border-color: rgba(212,175,55,0.3);
+}
+
+/* ── GRID LAYOUTS ── */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.grid-auto { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+
+/* ══════════ HOME PAGE ══════════ */
+.home-welcome {
+  background: linear-gradient(135deg, var(--card) 0%, rgba(212,175,55,0.08) 100%);
+  border: 1px solid var(--border);
+  border-radius: 20px; padding: 32px;
+  margin-bottom: 24px; position: relative; overflow: hidden;
+}
+.home-welcome::before {
+  content: '📖'; position: absolute; right: 30px; top: 20px;
+  font-size: 80px; opacity: 0.08; transform: rotate(-10deg);
+}
+.home-welcome h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 4vw, 36px); font-weight: 900;
+  color: var(--accent); margin-bottom: 8px;
+}
+.home-welcome p { color: var(--muted); line-height: 1.8; }
+.home-meta { display: flex; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
+.home-meta-item {
+  background: var(--bg); border-radius: 8px; padding: 8px 14px;
+  font-size: 12px; color: var(--muted); border: 1px solid var(--border);
+}
+.home-meta-item span { color: var(--accent); font-weight: 700; }
+
+.stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.stat-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+  text-align: center; transition: all var(--transition);
+  cursor: pointer;
+}
+.stat-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.stat-card .stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; color: var(--accent); font-weight: 900;
+}
+.stat-card .stat-lbl { color: var(--muted); font-size: 11px; margin-top: 4px; }
+.stat-card .stat-icon { font-size: 28px; margin-bottom: 8px; }
+
+.quick-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.quick-btn {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px 12px;
+  text-align: center; cursor: pointer;
+  transition: all var(--transition);
+}
+.quick-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(212,175,55,0.15);
+}
+.quick-btn .qicon { font-size: 28px; margin-bottom: 8px; }
+.quick-btn .qtxt { font-size: 12px; color: var(--muted); }
+
+.mood-selector { display: flex; gap: 10px; flex-wrap: wrap; }
+.mood-btn {
+  padding: 10px 18px; border-radius: 20px;
+  border: 1px solid var(--border); background: var(--bg);
+  cursor: pointer; font-size: 20px; transition: all var(--transition);
+  display: flex; align-items: center; gap: 6px;
+  color: var(--muted);
+}
+.mood-btn span { font-size: 12px; }
+.mood-btn:hover, .mood-btn.active {
+  border-color: var(--accent); background: var(--glow);
+  transform: scale(1.05);
+}
+
+.recent-list { display: flex; flex-direction: column; gap: 12px; }
+.recent-item {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px;
+  display: flex; gap: 14px; align-items: flex-start;
+  transition: all var(--transition); cursor: pointer;
+}
+.recent-item:hover { border-color: var(--accent); transform: translateX(4px); }
+.recent-item .ri-icon {
+  font-size: 28px; flex-shrink: 0;
+  width: 48px; height: 48px; border-radius: 10px;
+  background: var(--bg); display: flex; align-items: center; justify-content: center;
+}
+.recent-item .ri-body { flex: 1; }
+.recent-item .ri-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px;
+}
+.recent-item .ri-meta { font-size: 11px; color: var(--muted); }
+.recent-item .ri-cat {
+  padding: 3px 8px; border-radius: 10px; font-size: 10px;
+  background: var(--glow); color: var(--accent); border: 1px solid var(--border);
+  margin-left: auto; flex-shrink: 0;
+}
+
+/* ══════════ STORY PAGE ══════════ */
+.story-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.story-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden;
+  transition: all var(--transition); cursor: pointer;
+}
+.story-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.4); border-color: rgba(212,175,55,0.4); }
+.story-card-cover {
+  height: 140px; background: linear-gradient(135deg, var(--card2), var(--bg));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 56px; position: relative; overflow: hidden;
+}
+.story-card-cover::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(transparent 40%, rgba(0,0,0,0.6));
+}
+.story-card-body { padding: 16px; }
+.story-card-cat {
+  font-size: 10px; color: var(--accent); text-transform: uppercase;
+  letter-spacing: 2px; margin-bottom: 6px;
+}
+.story-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; font-weight: 700; margin-bottom: 8px; color: var(--text);
+}
+.story-card-desc { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 12px; }
+.story-card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 11px; color: var(--muted); padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.story-card-footer .priv-badge {
+  padding: 3px 8px; border-radius: 10px; font-size: 10px;
+  background: var(--bg); border: 1px solid var(--border);
+}
+
+.story-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.filter-chip {
+  padding: 7px 14px; border-radius: 20px;
+  border: 1px solid var(--border); background: var(--card);
+  cursor: pointer; font-size: 12px; color: var(--muted);
+  transition: all var(--transition);
+}
+.filter-chip:hover, .filter-chip.active {
+  border-color: var(--accent); color: var(--accent); background: var(--glow);
+}
+
+/* ══════════ CREATE/EDIT STORY MODAL ══════════ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.8); backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 20px; padding: 32px;
+  width: 100%; max-width: 640px;
+  max-height: 90vh; overflow-y: auto;
+  animation: fadeUp 0.3s ease;
+}
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 24px;
+}
+.modal-header h2 {
+  font-family: 'Playfair Display', serif; font-size: 22px;
+  font-weight: 700; color: var(--accent);
+}
+.modal-close {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 12px;
+  cursor: pointer; color: var(--muted);
+  font-size: 16px; transition: all var(--transition);
+}
+.modal-close:hover { color: var(--danger); border-color: var(--danger); }
+.mood-picker { display: flex; gap: 8px; flex-wrap: wrap; }
+.mood-pick { font-size: 24px; cursor: pointer; padding: 8px; border-radius: 8px; border: 2px solid transparent; transition: all 0.2s; }
+.mood-pick:hover, .mood-pick.sel { border-color: var(--accent); background: var(--glow); }
+.privacy-picker { display: flex; gap: 8px; }
+.priv-pick {
+  flex: 1; padding: 10px; text-align: center;
+  border-radius: 10px; border: 1px solid var(--border);
+  cursor: pointer; font-size: 12px; color: var(--muted);
+  transition: all var(--transition);
+}
+.priv-pick:hover, .priv-pick.sel { border-color: var(--accent); color: var(--accent); background: var(--glow); }
+.cat-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+.cat-pick {
+  padding: 9px 6px; text-align: center;
+  border-radius: 8px; border: 1px solid var(--border);
+  cursor: pointer; font-size: 12px; color: var(--muted);
+  transition: all var(--transition);
+}
+.cat-pick:hover, .cat-pick.sel { border-color: var(--accent); color: var(--accent); background: var(--glow); }
+.upload-zone {
+  border: 2px dashed var(--border); border-radius: 12px;
+  padding: 32px; text-align: center; cursor: pointer;
+  transition: all var(--transition);
+}
+.upload-zone:hover { border-color: var(--accent); background: var(--glow); }
+.upload-zone .uz-icon { font-size: 36px; margin-bottom: 8px; }
+.upload-zone p { color: var(--muted); font-size: 12px; }
+
+/* ══════════ GALLERY PAGE ══════════ */
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.gallery-item {
+  aspect-ratio: 1; border-radius: 12px; overflow: hidden;
+  background: var(--card2); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px; cursor: pointer; position: relative;
+  transition: all var(--transition);
+}
+.gallery-item:hover { transform: scale(1.04); border-color: var(--accent); }
+.gallery-item .gi-overlay {
+  position: absolute; inset: 0; background: rgba(0,0,0,0.7);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity var(--transition); gap: 6px;
+}
+.gallery-item:hover .gi-overlay { opacity: 1; }
+.gallery-item .gi-overlay span { color: white; font-size: 11px; }
+
+/* ══════════ TIMELINE PAGE ══════════ */
+.timeline { position: relative; padding-left: 40px; }
+.timeline::before {
+  content: ''; position: absolute; left: 16px; top: 0; bottom: 0;
+  width: 2px; background: linear-gradient(to bottom, var(--accent), transparent);
+}
+.timeline-item { position: relative; margin-bottom: 36px; }
+.timeline-dot {
+  position: absolute; left: -32px; top: 4px;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--card); border: 2px solid var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; z-index: 1;
+}
+.timeline-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+  transition: all var(--transition);
+}
+.timeline-card:hover { border-color: var(--accent); }
+.timeline-year {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; color: var(--accent); font-weight: 700; margin-bottom: 6px;
+}
+.timeline-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.timeline-desc { font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+/* ══════════ MOOD TRACKER ══════════ */
+.mood-chart-row { display: flex; gap: 6px; align-items: flex-end; height: 100px; margin: 20px 0; }
+.mood-bar {
+  flex: 1; border-radius: 6px 6px 0 0;
+  background: linear-gradient(to top, var(--accent), #B8943A);
+  min-height: 10px; transition: height 0.8s cubic-bezier(.4,0,.2,1);
+  position: relative; cursor: pointer;
+}
+.mood-bar::after {
+  content: attr(data-day); position: absolute; bottom: -22px;
+  left: 50%; transform: translateX(-50%);
+  font-size: 10px; color: var(--muted); white-space: nowrap;
+}
+.mood-log { display: flex; flex-direction: column; gap: 10px; }
+.mood-log-item {
+  background: var(--card2); border-radius: 10px; padding: 12px 16px;
+  display: flex; align-items: center; gap: 12px;
+  border: 1px solid var(--border);
+}
+.mood-log-item .mli-date { font-size: 11px; color: var(--muted); margin-left: auto; }
+
+/* ══════════ GOALS PAGE ══════════ */
+.goal-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+  transition: all var(--transition);
+}
+.goal-card:hover { border-color: var(--accent); }
+.goal-title { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.progress-bar { height: 6px; background: var(--bg); border-radius: 3px; overflow: hidden; margin: 10px 0; }
+.progress-fill {
+  height: 100%; border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), #B8943A);
+  transition: width 1s ease;
+}
+.goal-footer { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+
+/* ══════════ AI FEATURES PAGE ══════════ */
+.ai-feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.ai-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+  cursor: pointer; transition: all var(--transition); text-align: center;
+}
+.ai-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(212,175,55,0.15);
+}
+.ai-card .ai-icon { font-size: 36px; margin-bottom: 12px; }
+.ai-card h3 { font-family: 'Playfair Display', serif; font-size: 15px; color: var(--text); margin-bottom: 8px; }
+.ai-card p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.ai-output {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px; margin-top: 16px;
+  min-height: 80px; font-size: 13px; color: var(--text);
+  line-height: 1.8; white-space: pre-wrap;
+}
+.typewriter::after {
+  content: '▋'; animation: blink 0.7s infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ══════════ FUTURE LETTERS ══════════ */
+.letter-card {
+  background: linear-gradient(135deg, var(--card), rgba(212,175,55,0.05));
+  border: 1px solid var(--border); border-radius: 16px;
+  padding: 24px; transition: all var(--transition); cursor: pointer;
+  position: relative; overflow: hidden;
+}
+.letter-card:hover { border-color: var(--accent); }
+.letter-card::before {
+  content: '✉️'; position: absolute; right: 16px; top: 16px;
+  font-size: 32px; opacity: 0.15;
+}
+.letter-card .lc-to { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.letter-card .lc-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.letter-card .lc-open { font-size: 11px; color: var(--accent); }
+.lock-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.85); backdrop-filter: blur(4px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; border-radius: 16px;
+}
+.lock-overlay .lock-icon { font-size: 36px; }
+.lock-overlay p { font-size: 12px; color: var(--muted); }
+
+/* ══════════ PROFILE PAGE ══════════ */
+.profile-cover {
+  height: 180px;
+  background: linear-gradient(135deg, var(--card2) 0%, rgba(212,175,55,0.15) 100%);
+  border-radius: 16px; margin-bottom: -60px;
+  position: relative; overflow: hidden;
+}
+.profile-cover::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    45deg, transparent, transparent 10px,
+    rgba(212,175,55,0.03) 10px, rgba(212,175,55,0.03) 20px
+  );
+}
+.profile-avatar-wrap { position: relative; z-index: 1; padding: 0 24px; }
+.profile-avatar {
+  width: 90px; height: 90px; border-radius: 50%;
+  background: linear-gradient(135deg, #D4AF37, #B8943A);
+  border: 4px solid var(--card); font-size: 36px;
+  display: flex; align-items: center; justify-content: center;
+  color: #1a1a1a; font-weight: 700;
+}
+.profile-info { padding: 16px 24px 24px; }
+.profile-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; font-weight: 900; color: var(--text);
+}
+.profile-uname { color: var(--accent); font-size: 14px; margin-bottom: 8px; }
+.profile-bio { color: var(--muted); font-size: 13px; line-height: 1.7; }
+.profile-meta {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  margin-top: 14px; font-size: 12px; color: var(--muted);
+}
+.profile-meta span { display: flex; align-items: center; gap: 4px; }
+.profile-stats-row {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  margin: 20px 0;
+}
+.pstat {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px; text-align: center;
+}
+.pstat .pnum { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--accent); }
+.pstat .plbl { font-size: 11px; color: var(--muted); }
+
+/* ══════════ SETTINGS ══════════ */
+.settings-group { margin-bottom: 28px; }
+.settings-group-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; color: var(--accent); margin-bottom: 16px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+.settings-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0; border-bottom: 1px solid rgba(212,175,55,0.08);
+}
+.settings-item:last-child { border-bottom: none; }
+.settings-item-left h4 { font-size: 14px; margin-bottom: 3px; }
+.settings-item-left p { font-size: 12px; color: var(--muted); }
+.toggle {
+  position: relative; width: 44px; height: 24px;
+  background: var(--bg); border-radius: 12px; cursor: pointer;
+  border: 1px solid var(--border); transition: all var(--transition);
+}
+.toggle.on { background: var(--accent); border-color: var(--accent); }
+.toggle::after {
+  content: ''; position: absolute; left: 3px; top: 50%;
+  transform: translateY(-50%); width: 18px; height: 18px;
+  background: var(--text); border-radius: 50%;
+  transition: left var(--transition);
+}
+.toggle.on::after { left: 23px; background: #1a1a1a; }
+.font-slider { width: 140px; }
+
+/* ══════════ SEARCH PAGE ══════════ */
+.search-big input {
+  width: 100%; padding: 16px 24px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; color: var(--text);
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; outline: none;
+  transition: border-color var(--transition);
+}
+.search-big input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--glow); }
+.search-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.search-tag {
+  padding: 6px 14px; border-radius: 20px;
+  background: var(--card2); border: 1px solid var(--border);
+  font-size: 12px; color: var(--muted); cursor: pointer;
+  transition: all var(--transition);
+}
+.search-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ══════════ DIGITAL LIFE BOOK ══════════ */
+.book-preview {
+  background: linear-gradient(135deg, #2C1810, #1E1209);
+  border: 3px solid var(--accent);
+  border-radius: 4px 20px 20px 4px;
+  padding: 40px 36px;
+  position: relative; overflow: hidden;
+  box-shadow: -8px 0 0 #1a0d08, 0 20px 60px rgba(0,0,0,0.6);
+  max-width: 400px;
+}
+.book-preview::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 30px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.4), transparent);
+  border-radius: 4px 0 0 4px;
+}
+.book-preview .bp-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 900; color: var(--accent);
+  text-align: center; margin-bottom: 8px;
+}
+.book-preview .bp-sub { text-align: center; color: var(--muted); font-size: 13px; }
+.book-preview .bp-ornament { text-align: center; font-size: 24px; margin: 16px 0; }
+.book-preview .bp-author {
+  text-align: center; font-family: 'Playfair Display', serif;
+  font-style: italic; color: var(--text); font-size: 16px;
+}
+
+/* ══════════ NOTIFICATIONS DROPDOWN ══════════ */
+.notif-dropdown {
+  position: fixed; top: var(--nav-h); right: 16px; z-index: 150;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; width: 320px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  display: none; animation: fadeUp 0.2s ease;
+  overflow: hidden;
+}
+.notif-dropdown.show { display: block; }
+.notif-head {
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.notif-head h3 { font-family: 'Playfair Display', serif; font-size: 16px; }
+.notif-item {
+  padding: 14px 20px; border-bottom: 1px solid rgba(212,175,55,0.08);
+  display: flex; gap: 12px; cursor: pointer; transition: background var(--transition);
+}
+.notif-item:hover { background: var(--glow); }
+.notif-item .ni-icon { font-size: 24px; flex-shrink: 0; }
+.notif-item .ni-text p { font-size: 13px; }
+.notif-item .ni-text span { font-size: 11px; color: var(--muted); }
+.notif-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent); margin-left: auto; flex-shrink: 0; margin-top: 4px;
+}
+
+/* ══════════ TOAST ══════════ */
+.toast-container {
+  position: fixed; bottom: 80px; right: 20px; z-index: 999;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.toast {
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 18px;
+  font-size: 13px; color: var(--text);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  animation: toastIn 0.3s ease;
+  display: flex; align-items: center; gap: 10px;
+}
+.toast.success { border-color: var(--success); }
+.toast.error { border-color: var(--danger); }
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ══════════ RESPONSIVE ══════════ */
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main-content { margin-left: 0; }
+  .bottom-nav { display: block; }
+  .grid-4 { grid-template-columns: repeat(2,1fr); }
+  .grid-3 { grid-template-columns: repeat(2,1fr); }
+  .profile-stats-row { grid-template-columns: repeat(2,1fr); }
+  .main-content { padding-bottom: 80px; }
+  .topbar-search { display: none; }
+}
+@media (max-width: 520px) {
+  .main-content { padding: 16px; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .auth-box { padding: 28px 20px; }
+  .quick-btns { grid-template-columns: repeat(3,1fr); }
+  .stats-row { grid-template-columns: repeat(2,1fr); }
+}
+
+/* ══════════ STREAK SYSTEM ══════════ */
+.streak-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.streak-day {
+  width: 32px; height: 32px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; background: var(--bg); border: 1px solid var(--border);
+  color: var(--muted);
+}
+.streak-day.done { background: var(--glow); border-color: var(--accent); color: var(--accent); }
+.streak-day.today { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 8px var(--glow); }
+
+/* ══════════ MISC ══════════ */
+.tag-list { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.tag {
+  padding: 3px 10px; border-radius: 10px;
+  background: var(--bg); border: 1px solid var(--border);
+  font-size: 11px; color: var(--muted);
+}
+.divider-line { height: 1px; background: var(--border); margin: 20px 0; }
+.empty-state {
+  text-align: center; padding: 60px 20px; color: var(--muted);
+}
+.empty-state .es-icon { font-size: 56px; margin-bottom: 16px; }
+.empty-state h3 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--text); margin-bottom: 8px; }
+.empty-state p { font-size: 13px; line-height: 1.7; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.gap-8 { gap: 8px; }
+.mt-8 { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mb-8 { margin-bottom: 8px; }
+.mb-16 { margin-bottom: 16px; }
+.text-accent { color: var(--accent); }
+.text-muted { color: var(--muted); }
+.text-center { text-align: center; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- ══ SPLASH ══ -->
+<div id="splash">
+  <div class="logo-big">📖 My Life Journey</div>
+  <div class="logo-sub">Your Story · Your Memories · Your Legacy</div>
+  <div class="spinner"></div>
+</div>
+
+<!-- ══ TOAST CONTAINER ══ -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ══ AUTH SCREEN ══ -->
+<div id="auth-screen">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <h1>📖 My Life Journey</h1>
+      <p>Your Story, Your Memories, Your Legacy</p>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchAuth('login')">Sign In</button>
+      <button class="auth-tab" onclick="switchAuth('register')">Register</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="login-form">
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="login-email" placeholder="you@example.com" value="sandeep@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-pass" placeholder="••••••••" value="password123"/>
+      </div>
+      <div style="text-align:right; margin-bottom:16px;">
+        <a style="color:var(--accent);font-size:12px;cursor:pointer;" onclick="showToast('Password reset link sent! 📧','success')">Forgot Password?</a>
+      </div>
+      <button class="btn btn-gold btn-full" onclick="doLogin()">Sign In to Your Journey</button>
+      <div class="divider">or continue with</div>
+      <div class="google-btn" onclick="doLogin()">
+        <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/><path fill="#FBBC05" d="M3.964 10.71c-.18-.54-.282-1.117-.282-1.71s.102-1.17.282-1.71V4.958H.957C.347 6.173 0 7.548 0 9s.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"/></svg>
+        Continue with Google
+      </div>
+      <div class="auth-switch">
+        Don't have an account? <a onclick="switchAuth('register')">Create one</a>
+      </div>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="register-form" style="display:none;">
+      <div class="grid-2">
+        <div class="form-group"><label>Full Name</label><input type="text" placeholder="Sandeep Sharma"/></div>
+        <div class="form-group"><label>Username</label><input type="text" placeholder="@sandeep"/></div>
+      </div>
+      <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com"/></div>
+      <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"/></div>
+      <div class="form-group"><label>Date of Birth</label><input type="date"/></div>
+      <div class="form-group"><label>Bio</label><textarea placeholder="A little about yourself..."></textarea></div>
+      <button class="btn btn-gold btn-full" onclick="doLogin()">Create My Journey</button>
+      <div class="auth-switch">
+        Already have an account? <a onclick="switchAuth('login')">Sign in</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MAIN APP
+══════════════════════════════════════ -->
+<div id="app">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <button style="display:none;background:none;border:none;color:var(--accent);font-size:22px;cursor:pointer;padding:4px 8px;" id="menuToggle" onclick="toggleSidebar()">☰</button>
+    <div class="topbar-logo">📖 My Life Journey</div>
+    <div class="topbar-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search memories, stories, places..." oninput="liveSearch(this.value)"/>
+    </div>
+    <div class="topbar-right">
+      <div class="theme-btns">
+        <button class="theme-btn active" onclick="setTheme('default',this)" title="Day">☀️</button>
+        <button class="theme-btn" onclick="setTheme('sepia',this)" title="Sepia">📜</button>
+        <button class="theme-btn" onclick="setTheme('night',this)" title="Night">🌙</button>
+      </div>
+      <button class="notif-btn" onclick="toggleNotif()">🔔</button>
+      <div class="topbar-avatar" onclick="navigate('profile')">S</div>
+    </div>
+  </header>
+
+  <!-- NOTIFICATION DROPDOWN -->
+  <div class="notif-dropdown" id="notifDropdown">
+    <div class="notif-head">
+      <h3>Notifications</h3>
+      <span style="font-size:12px;color:var(--accent);cursor:pointer;">Mark all read</span>
+    </div>
+    <div class="notif-item"><div class="ni-icon">📅</div><div class="ni-text"><p>On This Day: 3 years ago you wrote "First Day at College"</p><span>2 hours ago</span></div><div class="notif-dot"></div></div>
+    <div class="notif-item"><div class="ni-icon">🎉</div><div class="ni-text"><p>You've maintained a 7-day memory streak! Keep going!</p><span>Yesterday</span></div><div class="notif-dot"></div></div>
+    <div class="notif-item"><div class="ni-icon">✉️</div><div class="ni-text"><p>Future Letter unlocked: "Dear Future Me - 2024"</p><span>2 days ago</span></div></div>
+    <div class="notif-item"><div class="ni-icon">🎂</div><div class="ni-text"><p>Anniversary reminder: First travel trip - 5 years!</p><span>3 days ago</span></div></div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-profile">
+      <div class="sidebar-avatar">S</div>
+      <div class="sidebar-name">Sandeep Sharma</div>
+      <div class="sidebar-uname">@sandeep</div>
+      <div class="sidebar-stats">
+        <div class="sidebar-stat"><div class="num" id="statStories">24</div><div class="lbl">Stories</div></div>
+        <div class="sidebar-stat"><div class="num">156</div><div class="lbl">Memories</div></div>
+        <div class="sidebar-stat"><div class="num">7🔥</div><div class="lbl">Streak</div></div>
+        <div class="sidebar-stat"><div class="num">3</div><div class="lbl">Goals</div></div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Main</div>
+      <button class="nav-item active" onclick="navigate('home')" data-page="home"><span class="nav-icon">🏠</span> Home</button>
+      <button class="nav-item" onclick="navigate('stories')" data-page="stories"><span class="nav-icon">📖</span> Stories <span class="nav-badge">24</span></button>
+      <button class="nav-item" onclick="navigate('gallery')" data-page="gallery"><span class="nav-icon">📷</span> Gallery</button>
+      <button class="nav-item" onclick="navigate('timeline')" data-page="timeline"><span class="nav-icon">🕰️</span> Timeline</button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Features</div>
+      <button class="nav-item" onclick="navigate('mood')" data-page="mood"><span class="nav-icon">😊</span> Mood Tracker</button>
+      <button class="nav-item" onclick="navigate('goals')" data-page="goals"><span class="nav-icon">🎯</span> Goals</button>
+      <button class="nav-item" onclick="navigate('ai')" data-page="ai"><span class="nav-icon">🤖</span> AI Features</button>
+      <button class="nav-item" onclick="navigate('letters')" data-page="letters"><span class="nav-icon">🔔</span> Future Letters</button>
+      <button class="nav-item" onclick="navigate('favorites')" data-page="favorites"><span class="nav-icon">❤️</span> Favorites</button>
+      <button class="nav-item" onclick="navigate('book')" data-page="book"><span class="nav-icon">📕</span> Life Book</button>
+      <button class="nav-item" onclick="navigate('search')" data-page="search"><span class="nav-icon">🔍</span> Search</button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Account</div>
+      <button class="nav-item" onclick="navigate('profile')" data-page="profile"><span class="nav-icon">👤</span> Profile</button>
+      <button class="nav-item" onclick="navigate('settings')" data-page="settings"><span class="nav-icon">⚙️</span> Settings</button>
+      <button class="nav-item" onclick="doLogout()"><span class="nav-icon">🚪</span> Logout</button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ═══════ HOME PAGE ═══════ -->
+    <section class="page active" id="page-home">
+      <div class="home-welcome">
+        <h2 id="welcomeMsg">Good evening, Sandeep ✨</h2>
+        <p>Every day is a new chapter in your story. What will you write today?</p>
+        <div class="home-meta">
+          <div class="home-meta-item">📅 <span id="todayDate"></span></div>
+          <div class="home-meta-item">🔥 Streak: <span>7 Days</span></div>
+          <div class="home-meta-item">📖 <span>24</span> Stories written</div>
+          <div class="home-meta-item">🎯 <span>3</span> Active goals</div>
+        </div>
+      </div>
+
+      <div class="mb-16">
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:12px;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:2px;">Today's Mood</h3>
+        <div class="mood-selector">
+          <div class="mood-btn active" onclick="selectMood(this)">😁 <span>Happy</span></div>
+          <div class="mood-btn" onclick="selectMood(this)">😍 <span>Excited</span></div>
+          <div class="mood-btn" onclick="selectMood(this)">😌 <span>Peaceful</span></div>
+          <div class="mood-btn" onclick="selectMood(this)">😢 <span>Sad</span></div>
+          <div class="mood-btn" onclick="selectMood(this)">😡 <span>Angry</span></div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card" onclick="navigate('stories')"><div class="stat-icon">📖</div><div class="stat-num">24</div><div class="stat-lbl">Total Stories</div></div>
+        <div class="stat-card" onclick="navigate('gallery')"><div class="stat-icon">📷</div><div class="stat-num">156</div><div class="stat-lbl">Memories</div></div>
+        <div class="stat-card" onclick="navigate('mood')"><div class="stat-icon">😊</div><div class="stat-num">7</div><div class="stat-lbl">Day Streak</div></div>
+        <div class="stat-card" onclick="navigate('goals')"><div class="stat-icon">🎯</div><div class="stat-num">3</div><div class="stat-lbl">Active Goals</div></div>
+      </div>
+
+      <div class="mb-16">
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:12px;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:2px;">Quick Actions</h3>
+        <div class="quick-btns">
+          <div class="quick-btn" onclick="openStoryModal()"><div class="qicon">➕</div><div class="qtxt">New Story</div></div>
+          <div class="quick-btn" onclick="navigate('gallery')"><div class="qicon">📷</div><div class="qtxt">Add Memory</div></div>
+          <div class="quick-btn" onclick="showToast('Voice recording started! 🎤','success')"><div class="qicon">🎤</div><div class="qtxt">Voice Note</div></div>
+          <div class="quick-btn" onclick="navigate('favorites')"><div class="qicon">❤️</div><div class="qtxt">Favorites</div></div>
+          <div class="quick-btn" onclick="navigate('timeline')"><div class="qicon">🕰️</div><div class="qtxt">Timeline</div></div>
+          <div class="quick-btn" onclick="navigate('ai')"><div class="qicon">🤖</div><div class="qtxt">AI Write</div></div>
+        </div>
+      </div>
+
+      <!-- On This Day -->
+      <div class="card card-gold mb-16">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+          <span style="font-size:28px;">🗓️</span>
+          <div>
+            <div style="font-family:'Playfair Display',serif;font-size:16px;color:var(--accent);">On This Day</div>
+            <div style="font-size:12px;color:var(--muted);">June 8, 2021 — 5 years ago</div>
+          </div>
+        </div>
+        <div style="font-family:'Playfair Display',serif;font-size:18px;margin-bottom:6px;">🎓 Graduation Day!</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.7;">One of the most memorable days of my life. Finally holding that degree, surrounded by family and friends...</div>
+        <div class="mt-8"><button class="btn btn-outline btn-sm" onclick="navigate('timeline')">Read Full Story →</button></div>
+      </div>
+
+      <!-- Streak -->
+      <div class="card mb-16">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <div style="font-family:'Playfair Display',serif;font-size:16px;">🔥 Memory Streak</div>
+          <span style="color:var(--accent);font-weight:700;">7 Days</span>
+        </div>
+        <div class="streak-row" id="streakRow"></div>
+      </div>
+
+      <div>
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:12px;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:2px;">Recent Stories</h3>
+        <div class="recent-list" id="recentList"></div>
+      </div>
+    </section>
+
+    <!-- ═══════ STORIES PAGE ═══════ -->
+    <section class="page" id="page-stories">
+      <div class="sec-header">
+        <div class="sec-title">My <span>Stories</span></div>
+        <button class="btn btn-gold" onclick="openStoryModal()">➕ New Story</button>
+      </div>
+      <div class="story-filters" id="storyFilters">
+        <div class="filter-chip active" onclick="filterStories('all',this)">All</div>
+        <div class="filter-chip" onclick="filterStories('childhood',this)">👶 Childhood</div>
+        <div class="filter-chip" onclick="filterStories('school',this)">🏫 School</div>
+        <div class="filter-chip" onclick="filterStories('college',this)">🎓 College</div>
+        <div class="filter-chip" onclick="filterStories('career',this)">💼 Career</div>
+        <div class="filter-chip" onclick="filterStories('love',this)">❤️ Love</div>
+        <div class="filter-chip" onclick="filterStories('family',this)">👨‍👩‍👧 Family</div>
+        <div class="filter-chip" onclick="filterStories('travel',this)">✈️ Travel</div>
+        <div class="filter-chip" onclick="filterStories('achievements',this)">🏆 Achievements</div>
+      </div>
+      <div class="story-grid" id="storyGrid"></div>
+    </section>
+
+    <!-- ═══════ GALLERY PAGE ═══════ -->
+    <section class="page" id="page-gallery">
+      <div class="sec-header">
+        <div class="sec-title">Memory <span>Gallery</span></div>
+        <button class="btn btn-gold" onclick="showToast('Upload feature ready! 📷','success')">📷 Add Memory</button>
+      </div>
+      <div class="story-filters">
+        <div class="filter-chip active">All</div>
+        <div class="filter-chip">Photos 📸</div>
+        <div class="filter-chip">Videos 🎬</div>
+        <div class="filter-chip">Voice 🎤</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+        <select class="btn btn-ghost btn-sm"><option>📅 Date</option><option>2024</option><option>2023</option><option>2022</option></select>
+        <select class="btn btn-ghost btn-sm"><option>😊 Mood</option><option>Happy</option><option>Excited</option><option>Peaceful</option></select>
+        <select class="btn btn-ghost btn-sm"><option>📁 Category</option><option>Travel</option><option>Family</option><option>Career</option></select>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- ═══════ TIMELINE PAGE ═══════ -->
+    <section class="page" id="page-timeline">
+      <div class="sec-header">
+        <div class="sec-title">Life <span>Timeline</span></div>
+      </div>
+      <div class="timeline" id="timelineList"></div>
+    </section>
+
+    <!-- ═══════ MOOD TRACKER ═══════ -->
+    <section class="page" id="page-mood">
+      <div class="sec-header">
+        <div class="sec-title">Mood <span>Tracker</span></div>
+        <button class="btn btn-gold btn-sm" onclick="showToast('Mood logged! 😊','success')">Log Today's Mood</button>
+      </div>
+
+      <div class="grid-2 mb-16" style="gap:20px;">
+        <div class="card">
+          <div style="font-family:'Playfair Display',serif;font-size:16px;margin-bottom:4px;">Weekly Mood</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:16px;">Last 7 days</div>
+          <div class="mood-chart-row" id="moodChart"></div>
+          <div style="height:24px;"></div>
+        </div>
+        <div class="card">
+          <div style="font-family:'Playfair Display',serif;font-size:16px;margin-bottom:16px;">Mood Distribution</div>
+          <div id="moodDistrib" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-family:'Playfair Display',serif;font-size:16px;margin-bottom:16px;">📅 Mood Log</div>
+        <div class="mood-log" id="moodLog"></div>
+      </div>
+    </section>
+
+    <!-- ═══════ GOALS PAGE ═══════ -->
+    <section class="page" id="page-goals">
+      <div class="sec-header">
+        <div class="sec-title">Goals & <span>Achievements</span></div>
+        <button class="btn btn-gold btn-sm" onclick="showToast('Goal added! 🎯','success')">+ Add Goal</button>
+      </div>
+
+      <div class="story-filters mb-16">
+        <div class="filter-chip active">All Goals</div>
+        <div class="filter-chip">Personal</div>
+        <div class="filter-chip">Career</div>
+        <div class="filter-chip">Financial</div>
+        <div class="filter-chip">Health</div>
+      </div>
+
+      <div class="grid-2 mb-16" id="goalsGrid"></div>
+
+      <div class="sec-title mb-16" style="font-size:20px;">🏆 Achievements</div>
+      <div class="grid-3" id="achieveGrid"></div>
+    </section>
+
+    <!-- ═══════ AI FEATURES ═══════ -->
+    <section class="page" id="page-ai">
+      <div class="sec-header">
+        <div class="sec-title">🤖 AI <span>Features</span></div>
+      </div>
+      <div class="ai-feature-grid mb-16" id="aiGrid"></div>
+
+      <div class="card" id="aiWorkspace" style="display:none;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <div style="font-family:'Playfair Display',serif;font-size:18px;" id="aiWorkspaceTitle">AI Story Writer</div>
+          <button class="btn btn-ghost btn-sm" onclick="document.getElementById('aiWorkspace').style.display='none'">✕ Close</button>
+        </div>
+        <div class="form-group">
+          <label id="aiInputLabel">Story Topic or Keywords</label>
+          <textarea id="aiInput" rows="3" placeholder="e.g. My first day at college, feeling nervous but excited..."></textarea>
+        </div>
+        <button class="btn btn-gold" onclick="runAI()">✨ Generate with AI</button>
+        <div class="ai-output hidden" id="aiOutput"></div>
+      </div>
+    </section>
+
+    <!-- ═══════ FUTURE LETTERS ═══════ -->
+    <section class="page" id="page-letters">
+      <div class="sec-header">
+        <div class="sec-title">Future <span>Letters</span></div>
+        <button class="btn btn-gold btn-sm" onclick="openLetterModal()">✉️ Write Letter</button>
+      </div>
+
+      <div class="card card-gold mb-24">
+        <div style="font-size:28px;margin-bottom:12px;">✉️</div>
+        <div style="font-family:'Playfair Display',serif;font-size:18px;margin-bottom:8px;">Write to Your Future Self</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;">Seal your thoughts today. Open them when the time is right. A message to the person you'll become.</div>
+        <button class="btn btn-gold" onclick="openLetterModal()">📝 Start Writing</button>
+      </div>
+
+      <div class="grid-2" id="lettersGrid"></div>
+    </section>
+
+    <!-- ═══════ FAVORITES ═══════ -->
+    <section class="page" id="page-favorites">
+      <div class="sec-header">
+        <div class="sec-title">❤️ <span>Favorites</span></div>
+      </div>
+      <div class="story-filters mb-16">
+        <div class="filter-chip active">All</div>
+        <div class="filter-chip">Stories</div>
+        <div class="filter-chip">Memories</div>
+        <div class="filter-chip">Quotes</div>
+      </div>
+
+      <!-- Quotes -->
+      <div class="mb-24">
+        <div style="font-family:'Playfair Display',serif;font-size:16px;margin-bottom:14px;color:var(--muted);text-transform:uppercase;letter-spacing:2px;font-size:12px;">Personal Quotes</div>
+        <div id="quotesGrid" class="grid-2" style="gap:12px;"></div>
+      </div>
+
+      <div style="font-family:'Playfair Display',serif;font-size:16px;margin-bottom:14px;color:var(--muted);text-transform:uppercase;letter-spacing:2px;font-size:12px;">Pinned Stories</div>
+      <div class="story-grid" id="favStoriesGrid"></div>
+    </section>
+
+    <!-- ═══════ LIFE BOOK ═══════ -->
+    <section class="page" id="page-book">
+      <div class="sec-header">
+        <div class="sec-title">📕 Digital Life <span>Book</span></div>
+      </div>
+      <div class="grid-2" style="gap:28px;align-items:start;">
+        <div>
+          <div class="book-preview">
+            <div class="bp-title">My Life Journey</div>
+            <div class="bp-ornament">✦ ✦ ✦</div>
+            <div class="bp-sub">A Personal Memoir</div>
+            <div class="bp-ornament">—</div>
+            <div class="bp-author">Sandeep Sharma</div>
+            <div class="bp-ornament">✦</div>
+            <div style="text-align:center;font-size:11px;color:var(--muted);">2000 – 2026</div>
+          </div>
+          <div class="mt-16 flex-center gap-8" style="flex-wrap:wrap;">
+            <button class="btn btn-gold" onclick="showToast('PDF Export started! 📄','success')">📥 Export PDF</button>
+            <button class="btn btn-outline" onclick="showToast('Print job sent! 🖨️','success')">🖨️ Print Ready</button>
+          </div>
+        </div>
+        <div>
+          <div class="card mb-16">
+            <div style="font-family:'Playfair Display',serif;font-size:16px;margin-bottom:16px;">📚 Book Chapters</div>
+            <div id="chaptersList"></div>
+          </div>
+          <div class="card">
+            <div style="font-family:'Playfair Display',serif;font-size:16px;margin-bottom:14px;">⚙️ Customize</div>
+            <div class="form-group"><label>Book Title</label><input type="text" value="My Life Journey"/></div>
+            <div class="form-group"><label>Author Name</label><input type="text" value="Sandeep Sharma"/></div>
+            <div class="form-group"><label>Cover Style</label>
+              <select>
+                <option>Classic Dark</option>
+                <option>Royal Gold</option>
+                <option>Vintage Brown</option>
+                <option>Modern Black</option>
+              </select>
+            </div>
+            <button class="btn btn-gold btn-full mt-8" onclick="showToast('Book updated! 📕','success')">Generate Book</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ SEARCH PAGE ═══════ -->
+    <section class="page" id="page-search">
+      <div class="sec-title mb-16">🔍 Search <span>Memories</span></div>
+      <div class="search-big mb-16">
+        <input type="text" placeholder="Search by name, date, keyword, mood, location..." oninput="doSearch(this.value)" id="searchInput"/>
+      </div>
+      <div class="search-tags">
+        <div class="search-tag" onclick="doSearch('college')">🎓 College</div>
+        <div class="search-tag" onclick="doSearch('travel')">✈️ Travel</div>
+        <div class="search-tag" onclick="doSearch('family')">👨‍👩‍👧 Family</div>
+        <div class="search-tag" onclick="doSearch('happy')">😁 Happy</div>
+        <div class="search-tag" onclick="doSearch('achievement')">🏆 Achievement</div>
+        <div class="search-tag" onclick="doSearch('2022')">📅 2022</div>
+        <div class="search-tag" onclick="doSearch('delhi')">📍 Delhi</div>
+      </div>
+      <div id="searchResults" class="mt-24"></div>
+    </section>
+
+    <!-- ═══════ PROFILE PAGE ═══════ -->
+    <section class="page" id="page-profile">
+      <div class="profile-cover"></div>
+      <div class="profile-avatar-wrap">
+        <div class="profile-avatar">S</div>
+      </div>
+      <div class="profile-info">
+        <div class="profile-name">Sandeep Sharma</div>
+        <div class="profile-uname">@sandeep · mylifejourney.com/sandeep</div>
+        <div class="profile-bio">Writer. Traveler. Dreamer. Documenting life one memory at a time. 📖✨</div>
+        <div class="profile-meta">
+          <span>📍 New Delhi, India</span>
+          <span>🎂 March 15, 1995</span>
+          <span>📅 Joined January 2022</span>
+        </div>
+        <div class="mt-16 flex-center gap-8" style="justify-content:flex-start;flex-wrap:wrap;">
+          <button class="btn btn-gold btn-sm" onclick="showToast('Edit profile opened! ✏️','success')">✏️ Edit Profile</button>
+          <button class="btn btn-ghost btn-sm" onclick="showToast('Profile link copied! 🔗','success')">🔗 Share Profile</button>
+        </div>
+      </div>
+
+      <div class="profile-stats-row" style="padding:0 24px;">
+        <div class="pstat"><div class="pnum">24</div><div class="plbl">Stories</div></div>
+        <div class="pstat"><div class="pnum">156</div><div class="plbl">Memories</div></div>
+        <div class="pstat"><div class="pnum">3</div><div class="plbl">Goals</div></div>
+        <div class="pstat"><div class="pnum">7🔥</div><div class="plbl">Streak</div></div>
+      </div>
+
+      <div style="padding:24px;">
+        <div class="card mb-16">
+          <div style="font-family:'Playfair Display',serif;font-size:16px;margin-bottom:16px;">🔒 Privacy & Security</div>
+          <div class="settings-item">
+            <div class="settings-item-left"><h4>Fingerprint Lock</h4><p>Secure your journal</p></div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-left"><h4>PIN Lock</h4><p>4-digit PIN protection</p></div>
+            <div class="toggle" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-left"><h4>Hidden Vault</h4><p>Extra secure storage</p></div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-left"><h4>Auto Cloud Backup</h4><p>Daily backup to cloud</p></div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-family:'Playfair Display',serif;font-size:16px;margin-bottom:16px;">🌎 Public Profile</div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:16px;">Your public profile is visible at: <span style="color:var(--accent);">mylifejourney.com/sandeep</span></div>
+          <div class="settings-item">
+            <div class="settings-item-left"><h4>Show Public Stories</h4><p>Visible to everyone</p></div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-left"><h4>Show Gallery</h4><p>Public photos visible</p></div>
+            <div class="toggle" onclick="this.classList.toggle('on')"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ SETTINGS PAGE ═══════ -->
+    <section class="page" id="page-settings">
+      <div class="sec-title mb-24">⚙️ <span>Settings</span></div>
+
+      <div class="card mb-16">
+        <div class="settings-group">
+          <div class="settings-group-title">🎨 Appearance</div>
+          <div class="settings-item">
+            <div class="settings-item-left"><h4>Theme</h4><p>Choose your reading mode</p></div>
+            <div class="theme-btns">
+              <button class="theme-btn active" onclick="setTheme('default',this)">☀️ Day</button>
+              <button class="theme-btn" onclick="setTheme('sepia',this)">📜 Sepia</button>
+              <button class="theme-btn" onclick="setTheme('night',this)">🌙 Night</button>
+            </div>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-left"><h4>Font Size</h4><p>Adjust reading comfort</p></div>
+            <input type="range" class="font-slider" min="12" max="20" value="14" oninput="document.body.style.fontSize=this.value+'px'"/>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-left"><h4>Font Style</h4><p>Select your preferred font</p></div>
+            <select class="btn btn-ghost btn-sm" onchange="setFont(this.value)">
+              <option value="Merriweather">Merriweather</option>
+              <option value="Playfair Display">Playfair</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">🎵 Reading Experience</div>
+          <div class="settings-item">
+            <div class="settings-item-left"><h4>Page Turn Animation</h4><p>Classic book effect</p></div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-left"><h4>Typewriter Effect</h4><p>Animated text reveal</p></div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-left"><h4>Ambient Sound</h4><p>Rain / Nature / Music</p></div>
+            <select class="btn btn-ghost btn-sm"><option>🌧️ Rain</option><option>🌿 Nature</option><option>🎵 Music</option><option>🔇 None</option></select>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">🔔 Notifications</div>
+          <div class="settings-item">
+            <div class="settings-item-left"><h4>Daily Journal Reminder</h4><p>Write every day</p></div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-left"><h4>On This Day</h4><p>Past memory notifications</p></div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-left"><h4>Anniversary Reminder</h4><p>Special dates alert</p></div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">💾 Backup & Restore</div>
+          <div class="settings-item">
+            <div class="settings-item-left"><h4>Auto Cloud Backup</h4><p>Daily automatic backup</p></div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-left"><h4>Local Backup</h4><p>Save to device</p></div>
+            <button class="btn btn-ghost btn-sm" onclick="showToast('Local backup created! 💾','success')">Backup Now</button>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-left"><h4>Export All Data</h4><p>Download your journey</p></div>
+            <button class="btn btn-outline btn-sm" onclick="showToast('Export started! 📦','success')">Export</button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">🌐 Language</div>
+          <div class="settings-item">
+            <div class="settings-item-left"><h4>App Language</h4><p>Display language</p></div>
+            <select class="btn btn-ghost btn-sm"><option>English</option><option>हिंदी</option></select>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;">
+        <button class="btn btn-danger" onclick="doLogout()">🚪 Sign Out</button>
+      </div>
+    </section>
+
+  </main><!-- /main-content -->
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="bnav-item active" onclick="navigate('home')" data-bpage="home"><span class="bicon">🏠</span>Home</button>
+      <button class="bnav-item" onclick="navigate('stories')" data-bpage="stories"><span class="bicon">📖</span>Stories</button>
+      <button class="bnav-item" onclick="navigate('gallery')" data-bpage="gallery"><span class="bicon">📷</span>Gallery</button>
+      <button class="bnav-item" onclick="navigate('timeline')" data-bpage="timeline"><span class="bicon">🕰️</span>Timeline</button>
+      <button class="bnav-item" onclick="navigate('profile')" data-bpage="profile"><span class="bicon">👤</span>Profile</button>
+    </div>
+  </nav>
+
+</div><!-- /#app -->
+
+<!-- ═══ CREATE STORY MODAL ═══ -->
+<div class="modal-overlay" id="storyModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>✍️ New Story</h2>
+      <button class="modal-close" onclick="closeModal('storyModal')">✕</button>
+    </div>
+    <div class="form-group"><label>Story Title</label><input type="text" id="storyTitle" placeholder="Give your story a beautiful title..."/></div>
+    <div class="form-group"><label>Category</label>
+      <div class="cat-picker" id="catPicker">
+        <div class="cat-pick sel" data-val="childhood" onclick="pickCat(this)">👶 Childhood</div>
+        <div class="cat-pick" data-val="school" onclick="pickCat(this)">🏫 School</div>
+        <div class="cat-pick" data-val="college" onclick="pickCat(this)">🎓 College</div>
+        <div class="cat-pick" data-val="career" onclick="pickCat(this)">💼 Career</div>
+        <div class="cat-pick" data-val="love" onclick="pickCat(this)">❤️ Love</div>
+        <div class="cat-pick" data-val="family" onclick="pickCat(this)">👨‍👩‍👧 Family</div>
+        <div class="cat-pick" data-val="friends" onclick="pickCat(this)">🤝 Friends</div>
+        <div class="cat-pick" data-val="travel" onclick="pickCat(this)">✈️ Travel</div>
+        <div class="cat-pick" data-val="achievements" onclick="pickCat(this)">🏆 Achievements</div>
+        <div class="cat-pick" data-val="special" onclick="pickCat(this)">🌟 Special</div>
+      </div>
+    </div>
+    <div class="form-group"><label>Mood</label>
+      <div class="mood-picker">
+        <span class="mood-pick sel" onclick="pickMood(this)">😁</span>
+        <span class="mood-pick" onclick="pickMood(this)">😍</span>
+        <span class="mood-pick" onclick="pickMood(this)">😌</span>
+        <span class="mood-pick" onclick="pickMood(this)">😢</span>
+        <span class="mood-pick" onclick="pickMood(this)">😡</span>
+        <span class="mood-pick" onclick="pickMood(this)">🤩</span>
+        <span class="mood-pick" onclick="pickMood(this)">😴</span>
+        <span class="mood-pick" onclick="pickMood(this)">🥹</span>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><label>Date</label><input type="date" id="storyDate"/></div>
+      <div class="form-group"><label>Location</label><input type="text" placeholder="📍 City, Place"/></div>
+    </div>
+    <div class="form-group"><label>Story</label><textarea rows="5" id="storyContent" placeholder="Tell your story... let the words flow freely. This is your space. 📖"></textarea></div>
+    <div class="form-group"><label>Tags</label><input type="text" placeholder="memories, college, friends (comma separated)"/></div>
+    <div class="form-group"><label>Privacy</label>
+      <div class="privacy-picker">
+        <div class="priv-pick sel" onclick="pickPriv(this)">🔒 Private</div>
+        <div class="priv-pick" onclick="pickPriv(this)">👥 Friends</div>
+        <div class="priv-pick" onclick="pickPriv(this)">🌎 Public</div>
+      </div>
+    </div>
+    <div class="form-group"><label>Media</label>
+      <div class="upload-zone" onclick="showToast('Upload ready! 📎','success')">
+        <div class="uz-icon">📎</div>
+        <p>Click to upload photos, videos or voice notes</p>
+        <p style="margin-top:4px;font-size:11px;color:var(--accent);">Photos · Videos · Voice Notes</p>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px;">
+      <button class="btn btn-ghost" onclick="closeModal('storyModal')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveStory()">💾 Save Story</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FUTURE LETTER MODAL ═══ -->
+<div class="modal-overlay" id="letterModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>✉️ Write Future Letter</h2>
+      <button class="modal-close" onclick="closeModal('letterModal')">✕</button>
+    </div>
+    <div class="form-group"><label>Dear...</label><input type="text" placeholder="Dear Future Sandeep..." id="letterTo"/></div>
+    <div class="form-group"><label>Open After</label>
+      <div class="privacy-picker">
+        <div class="priv-pick sel" onclick="pickPriv(this)">1 Month</div>
+        <div class="priv-pick" onclick="pickPriv(this)">6 Months</div>
+        <div class="priv-pick" onclick="pickPriv(this)">1 Year</div>
+        <div class="priv-pick" onclick="pickPriv(this)">5 Years</div>
+      </div>
+    </div>
+    <div class="form-group"><label>Your Letter</label><textarea rows="8" placeholder="Dear Future Me,&#10;&#10;I hope you've become the person we always dreamed of being...&#10;&#10;Today I feel..."></textarea></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn btn-ghost" onclick="closeModal('letterModal')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveLetter()">🔒 Seal Letter</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ STORY VIEW MODAL ═══ -->
+<div class="modal-overlay" id="storyViewModal">
+  <div class="modal" style="max-width:700px;">
+    <div class="modal-header">
+      <h2 id="svTitle" style="font-size:20px;"></h2>
+      <button class="modal-close" onclick="closeModal('storyViewModal')">✕</button>
+    </div>
+    <div id="svMeta" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;font-size:12px;color:var(--muted);"></div>
+    <div id="svContent" style="font-size:14px;line-height:2;color:var(--text);white-space:pre-wrap;"></div>
+    <div class="divider-line"></div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-ghost btn-sm" onclick="showToast('Added to favorites! ❤️','success')">❤️ Favorite</button>
+      <button class="btn btn-ghost btn-sm" onclick="showToast('Story shared! 🔗','success')">🔗 Share</button>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('storyViewModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════
+const STORIES = [
+  { id:1, title:"First Day at School", cat:"school", catLabel:"🏫 School Life", mood:"😌", date:"2001-06-01", content:"The morning was full of butterflies. My mother tied my shoelaces one last time before I walked through those big iron gates...\n\nEverything smelled like chalk and new notebooks. I was terrified, yet somewhere inside, there was a spark of adventure. My first friend was a boy named Rahul who shared his eraser with me during our first drawing class.", priv:"Private", tags:["childhood","memories","first day"], loc:"New Delhi", fav:true },
+  { id:2, title:"College Hostel Nights", cat:"college", catLabel:"🎓 College Life", mood:"😁", date:"2013-08-15", content:"The hostel corridor at midnight smelled like instant noodles and ambition. We were all so sure we'd change the world by morning...\n\nThose late-night chai sessions, the arguments about everything from politics to cricket, the friendships forged in the furnace of exams and heartbreaks — I wouldn't trade them for anything.", priv:"Public", tags:["college","friends","hostel"], loc:"Pune", fav:false },
+  { id:3, title:"Manali Trip 2019", cat:"travel", catLabel:"✈️ Travel", mood:"😍", date:"2019-01-05", content:"Snow was falling like the universe had decided to write a poem in white. We drove through the Rohtang Pass half-blind, laughing and terrified...\n\nThe mountains don't care about your deadlines. Standing at 13,050 feet, all the noise of city life fell away and I understood, truly understood, what it meant to be small and alive.", priv:"Public", tags:["manali","snow","travel","mountains"], loc:"Manali, HP", fav:true },
+  { id:4, title:"First Job Offer Letter", cat:"career", catLabel:"💼 Career", mood:"🤩", date:"2017-03-20", content:"I read the email three times before it sank in. My hands were shaking as I called home...\n\nMama cried. Papa said nothing for a long moment, then: 'Aaj khushi ka din hai bete.' That moment is sealed in amber in my memory forever.", priv:"Private", tags:["career","job","milestone"], loc:"Bangalore", fav:true },
+  { id:5, title:"Grandma's Last Recipe", cat:"family", catLabel:"👨‍👩‍👧 Family", mood:"😢", date:"2020-11-10", content:"She taught me how to roll the roti one last time. Her hands — mapped with a lifetime of love and work — guided mine...\n\nThe kitchen smelled of cardamom and decades. I didn't know then that this would be my last lesson from her.", priv:"Private", tags:["family","grandmother","love","food"], loc:"Lucknow", fav:true },
+  { id:6, title:"Graduation Day", cat:"achievements", catLabel:"🏆 Achievements", mood:"😁", date:"2017-05-12", content:"Four years. Hundreds of sleepless nights. One moment. When they called my name and I walked across that stage, time slowed down...\n\nI looked out at the crowd and found my parents' faces immediately — the way you always find true north.", priv:"Public", tags:["graduation","achievement","college","proud"], loc:"Pune", fav:false },
+];
+
+const TIMELINE_DATA = [
+  { year:"2000", icon:"👶", title:"Born into the World", desc:"Mumbai, India. The beginning of a beautiful story.", cat:"Childhood" },
+  { year:"2005", icon:"🏫", title:"Started Primary School", desc:"First friends, first lessons, first adventures in the classroom.", cat:"School" },
+  { year:"2012", icon:"🏆", title:"Won District Science Fair", desc:"First major achievement — a model of the solar system that took 3 months to build.", cat:"Achievement" },
+  { year:"2013", icon:"🎓", title:"Entered College", desc:"Moved to Pune for engineering. New city, new chapter, new self.", cat:"College" },
+  { year:"2016", icon:"💑", title:"Met Her", desc:"In the college library, fighting over the last copy of 'Wings of Fire'.", cat:"Love" },
+  { year:"2017", icon:"🎓", title:"Graduated with Honours", desc:"B.Tech Computer Science. Parents' proudest moment.", cat:"College" },
+  { year:"2017", icon:"💼", title:"First Job — TechCorp", desc:"Software Engineer at a Bangalore startup. ₹6 LPA felt like a fortune.", cat:"Career" },
+  { year:"2019", icon:"✈️", title:"First Solo Travel — Manali", desc:"Drove through Rohtang Pass. Changed forever by the mountains.", cat:"Travel" },
+  { year:"2022", icon:"🏠", title:"First Own Apartment", desc:"Small but mine. The day I truly became independent.", cat:"Milestone" },
+  { year:"2024", icon:"🚀", title:"Started Own Venture", desc:"Left the 9-to-5 to build something meaningful.", cat:"Career" },
+];
+
+const MOOD_DATA = [
+  { day:"Mon", level:70, emoji:"😁" },
+  { day:"Tue", level:85, emoji:"😍" },
+  { day:"Wed", level:60, emoji:"😌" },
+  { day:"Thu", level:40, emoji:"😢" },
+  { day:"Fri", level:75, emoji:"😁" },
+  { day:"Sat", level:90, emoji:"🤩" },
+  { day:"Sun", level:80, emoji:"😁" },
+];
+
+const GOALS = [
+  { title:"Read 24 Books This Year", cat:"Personal", prog:58, icon:"📚", deadline:"Dec 2026" },
+  { title:"Run a Half Marathon", cat:"Health", prog:35, icon:"🏃", deadline:"Oct 2026" },
+  { title:"Save ₹5 Lakh Emergency Fund", cat:"Financial", prog:72, icon:"💰", deadline:"Mar 2027" },
+  { title:"Launch My App", cat:"Career", prog:45, icon:"🚀", deadline:"Sep 2026" },
+];
+
+const ACHIEVEMENTS = [
+  { icon:"🏆", title:"District Science Fair", year:"2012" },
+  { icon:"🎓", title:"Honours Graduate", year:"2017" },
+  { icon:"🥇", title:"Employee of Month", year:"2018" },
+  { icon:"📝", title:"Published Article", year:"2021" },
+  { icon:"🏅", title:"Hackathon Winner", year:"2022" },
+  { icon:"🎉", title:"5K Run Completed", year:"2023" },
+];
+
+const LETTERS = [
+  { to:"Dear Future Sandeep", date:"Jan 2024", openAfter:"1 Year", openDate:"Jan 2025", locked:false, preview:"I hope by the time you read this, you've launched that app..." },
+  { to:"Dear Sandeep at 35", date:"Jun 2026", openAfter:"5 Years", openDate:"Jun 2031", locked:true, preview:"" },
+  { to:"Dear Sandeep at 30", date:"Mar 2025", openAfter:"1 Month", openDate:"Apr 2025", locked:false, preview:"If you're reading this, you survived April. I'm proud of you..." },
+];
+
+const GALLERY_ITEMS = [
+  {e:"🏔️",lbl:"Manali, 2019"},{e:"👨‍👩‍👧",lbl:"Family Diwali"},{e:"🎓",lbl:"Graduation"},{e:"🌅",lbl:"Goa Sunrise"},
+  {e:"🍕",lbl:"Birthday Party"},{e:"🏢",lbl:"Office Tour"},{e:"🚗",lbl:"Road Trip"},{e:"🎸",lbl:"Concert Night"},
+  {e:"🌸",lbl:"Spring Walk"},{e:"📚",lbl:"Study Break"},{e:"🏊",lbl:"Beach Day"},{e:"🎂",lbl:"25th Birthday"},
+  {e:"✈️",lbl:"Airport Vibes"},{e:"🌃",lbl:"Mumbai Night"},{e:"🐾",lbl:"Dog Rescue"},{e:"☕",lbl:"Chai Time"},
+];
+
+const AI_FEATURES = [
+  {icon:"✍️",title:"AI Story Writer",desc:"Describe a memory and AI transforms it into a beautifully written story.",action:"writer"},
+  {icon:"✨",title:"Story Beautifier",desc:"Paste your rough draft and AI polishes it into literary prose.",action:"beautify"},
+  {icon:"💡",title:"Title Generator",desc:"Generate 5 creative, evocative titles for your story.",action:"title"},
+  {icon:"🔤",title:"Grammar Correction",desc:"Fix grammar, spelling and improve clarity of your writing.",action:"grammar"},
+  {icon:"🎤",title:"Voice to Story",desc:"Describe your memory verbally and AI writes it out.",action:"voice"},
+  {icon:"🌐",title:"Hindi ↔ English",desc:"Translate your stories between Hindi and English seamlessly.",action:"translate"},
+  {icon:"🎭",title:"Mood Analysis",desc:"Analyze the emotional tone and sentiment of any story.",action:"mood"},
+  {icon:"📋",title:"Memory Summary",desc:"Generate a beautiful summary of your life's journey so far.",action:"summary"},
+];
+
+const QUOTES = [
+  { q:"The journey of a thousand miles begins with a single step.", attr:"Lao Tzu" },
+  { q:"In every walk with nature, one receives far more than he seeks.", attr:"John Muir" },
+  { q:"Life is not measured by the breaths we take, but by the moments that take our breath away.", attr:"Maya Angelou" },
+  { q:"Memories are the key not to the past, but to the future.", attr:"Corrie ten Boom" },
+];
+
+// ═══════════════════════════════════════════════
+// CORE FUNCTIONS
+// ═══════════════════════════════════════════════
+
+// DATE & GREETING
+function setTodayDate(){
+  const d = new Date();
+  const opts = { weekday:'long', year:'numeric', month:'long', day:'numeric' };
+  document.getElementById('todayDate').textContent = d.toLocaleDateString('en-IN', opts);
+  const h = d.getHours();
+  const greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  document.getElementById('welcomeMsg').textContent = `${greet}, Sandeep ✨`;
+  const storyDate = document.getElementById('storyDate');
+  if(storyDate) storyDate.valueAsDate = new Date();
+}
+
+// AUTH
+function switchAuth(t){
+  document.getElementById('login-form').style.display = t==='login'?'block':'none';
+  document.getElementById('register-form').style.display = t==='register'?'block':'none';
+  document.querySelectorAll('.auth-tab').forEach((b,i)=>b.classList.toggle('active', (i===0&&t==='login')||(i===1&&t==='register')));
+}
+function doLogin(){
+  document.getElementById('auth-screen').style.display='none';
+  document.getElementById('app').classList.add('show');
+  showToast('Welcome back, Sandeep! 📖','success');
+  buildAll();
+}
+function doLogout(){
+  document.getElementById('app').classList.remove('show');
+  document.getElementById('auth-screen').style.display='flex';
+  showToast('See you again! 👋','');
+}
+
+// NAVIGATION
+function navigate(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page)?.classList.add('active');
+  document.querySelectorAll('.nav-item[data-page]').forEach(n=>n.classList.toggle('active',n.dataset.page===page));
+  document.querySelectorAll('.bnav-item[data-bpage]').forEach(n=>n.classList.toggle('active',n.dataset.bpage===page));
+  document.getElementById('mainContent').scrollTop=0;
+  // Close sidebar on mobile
+  if(window.innerWidth<=900) document.getElementById('sidebar').classList.remove('open');
+  // Hide notif
+  document.getElementById('notifDropdown').classList.remove('show');
+}
+
+// SIDEBAR TOGGLE (mobile)
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// THEME
+function setTheme(t, btn){
+  document.body.className = t==='default'?'':t;
+  document.querySelectorAll('.theme-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+}
+
+// TOAST
+function showToast(msg, type=''){
+  const c=document.getElementById('toastContainer');
+  const t=document.createElement('div');
+  t.className='toast'+(type?' '+type:'');
+  t.innerHTML=(type==='success'?'✅ ':type==='error'?'❌ ':'')+msg;
+  c.appendChild(t);
+  setTimeout(()=>t.remove(),3000);
+}
+
+// NOTIFICATIONS
+function toggleNotif(){
+  document.getElementById('notifDropdown').classList.toggle('show');
+}
+
+// MODAL
+function openStoryModal(){ document.getElementById('storyModal').classList.add('show'); }
+function openLetterModal(){ document.getElementById('letterModal').classList.add('show'); }
+function closeModal(id){ document.getElementById(id).classList.remove('show'); }
+
+// STORY PICKERS
+function pickCat(el){
+  document.querySelectorAll('.cat-pick').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function pickMood(el){
+  document.querySelectorAll('.mood-pick').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function pickPriv(el){
+  el.closest('.privacy-picker').querySelectorAll('.priv-pick').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+// SAVE STORY
+function saveStory(){
+  const title=document.getElementById('storyTitle').value.trim();
+  if(!title){ showToast('Please enter a title!','error'); return; }
+  const cat=document.querySelector('.cat-pick.sel')?.dataset.val||'special';
+  const catLabel=document.querySelector('.cat-pick.sel')?.textContent||'🌟 Special';
+  const mood=document.querySelector('.mood-pick.sel')?.textContent||'😁';
+  const date=document.getElementById('storyDate').value||new Date().toISOString().slice(0,10);
+  const content=document.getElementById('storyContent').value||'A beautiful memory...';
+  const priv=document.querySelector('.priv-pick.sel')?.textContent.trim()||'Private';
+  STORIES.unshift({id:Date.now(),title,cat,catLabel,mood,date,content,priv,tags:[],loc:'',fav:false});
+  document.getElementById('statStories').textContent=STORIES.length;
+  buildStories(); buildRecent();
+  closeModal('storyModal');
+  showToast('Story saved beautifully! 📖','success');
+  document.getElementById('storyTitle').value='';
+  document.getElementById('storyContent').value='';
+}
+
+// SAVE LETTER
+function saveLetter(){
+  closeModal('letterModal');
+  showToast('Letter sealed! Opens in your chosen time. ✉️🔒','success');
+  buildLetters();
+}
+
+// SELECT MOOD
+function selectMood(el){
+  document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  showToast('Mood logged! '+el.textContent.trim(),'success');
+}
+
+// FILTER STORIES
+function filterStories(cat, el){
+  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  buildStories(cat);
+}
+
+// VIEW STORY
+function viewStory(id){
+  const s=STORIES.find(x=>x.id===id); if(!s) return;
+  document.getElementById('svTitle').textContent=s.title;
+  document.getElementById('svMeta').innerHTML=`<span>${s.catLabel}</span><span>${s.mood}</span><span>📅 ${s.date}</span>${s.loc?'<span>📍 '+s.loc+'</span>':''}<span class="priv-badge">${s.priv==='Private'?'🔒':s.priv==='Public'?'🌎':'👥'} ${s.priv}</span>`;
+  document.getElementById('svContent').textContent=s.content;
+  document.getElementById('storyViewModal').classList.add('show');
+}
+
+// SEARCH
+function doSearch(val){
+  const inp=document.getElementById('searchInput');
+  if(inp) inp.value=val;
+  const results=STORIES.filter(s=>
+    s.title.toLowerCase().includes(val.toLowerCase())||
+    s.content.toLowerCase().includes(val.toLowerCase())||
+    s.cat.includes(val.toLowerCase())||
+    s.tags.some(t=>t.includes(val.toLowerCase()))
+  );
+  const container=document.getElementById('searchResults');
+  if(!container) return;
+  if(!val){ container.innerHTML=''; return; }
+  if(!results.length){
+    container.innerHTML=`<div class="empty-state"><div class="es-icon">🔍</div><h3>No results found</h3><p>Try different keywords</p></div>`;
+    return;
+  }
+  container.innerHTML=`<div style="margin-bottom:12px;color:var(--muted);font-size:13px;">${results.length} result${results.length!==1?'s':''} found</div>`;
+  const grid=document.createElement('div'); grid.className='story-grid';
+  results.forEach(s=>{ grid.innerHTML+=storyCardHTML(s); }); container.appendChild(grid);
+}
+function liveSearch(v){
+  if(v.length>2){ navigate('search'); doSearch(v); }
+}
+
+// FONT
+function setFont(f){ document.body.style.fontFamily=`'${f}', serif`; }
+
+// AI FEATURES
+function openAI(action, title, label, placeholder){
+  const ws=document.getElementById('aiWorkspace');
+  ws.style.display='block';
+  document.getElementById('aiWorkspaceTitle').textContent=title;
+  document.getElementById('aiInputLabel').textContent=label;
+  document.getElementById('aiInput').placeholder=placeholder;
+  document.getElementById('aiOutput').classList.add('hidden');
+  ws.scrollIntoView({behavior:'smooth'});
+}
+
+async function runAI(){
+  const input=document.getElementById('aiInput').value.trim();
+  if(!input){ showToast('Please enter some text first!','error'); return; }
+  const out=document.getElementById('aiOutput');
+  out.classList.remove('hidden');
+  out.textContent='';
+  out.classList.add('typewriter');
+  out.textContent='✨ AI is crafting your story...';
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        model:"claude-sonnet-4-20250514",
+        max_tokens:1000,
+        system:`You are a beautiful, lyrical storyteller and memoir writer. Write in the style of literary fiction — evocative, emotional, sensory, personal. Always write in first person. Keep stories between 150-250 words unless asked otherwise. Make each word matter.`,
+        messages:[{role:"user",content:`Write a beautiful, literary personal memory story based on this: "${input}". Make it deeply personal, emotionally resonant, and beautifully written.`}]
+      })
+    });
+    const data=await res.json();
+    out.classList.remove('typewriter');
+    const text=data.content?.map(i=>i.text||'').join('\n')||'Something went wrong. Please try again.';
+    typewriterEffect(out, text);
+  } catch(e) {
+    out.classList.remove('typewriter');
+    out.textContent='Could not connect to AI. Please check your connection and try again.';
+  }
+}
+
+function typewriterEffect(el, text, speed=18){
+  el.textContent=''; let i=0;
+  const t=setInterval(()=>{ el.textContent+=text[i]; i++; if(i>=text.length) clearInterval(t); },speed);
+}
+
+// ═══════════════════════════════════════════════
+// BUILD FUNCTIONS
+// ═══════════════════════════════════════════════
+function buildAll(){
+  setTodayDate();
+  buildRecent();
+  buildStories();
+  buildGallery();
+  buildTimeline();
+  buildMood();
+  buildGoals();
+  buildAI();
+  buildLetters();
+  buildFavorites();
+  buildBook();
+  buildStreak();
+}
+
+function storyCardHTML(s){
+  const catEmoji = s.catLabel?.split(' ')[0]||'📖';
+  return `<div class="story-card" onclick="viewStory(${s.id})">
+    <div class="story-card-cover">${catEmoji}</div>
+    <div class="story-card-body">
+      <div class="story-card-cat">${s.catLabel}</div>
+      <div class="story-card-title">${s.title}</div>
+      <div class="story-card-desc">${s.content.slice(0,90)}...</div>
+      <div class="story-card-footer">
+        <span>${s.mood} · ${s.date}</span>
+        <span class="priv-badge">${s.priv==='Private'?'🔒':s.priv==='Public'?'🌎':'👥'}</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function buildRecent(){
+  const el=document.getElementById('recentList'); if(!el) return;
+  el.innerHTML=STORIES.slice(0,4).map(s=>`
+    <div class="recent-item" onclick="viewStory(${s.id})">
+      <div class="ri-icon">${s.catLabel?.split(' ')[0]||'📖'}</div>
+      <div class="ri-body">
+        <div class="ri-title">${s.title}</div>
+        <div class="ri-meta">${s.mood} · ${s.date} ${s.loc?'· 📍'+s.loc:''}</div>
+        <div class="tag-list">${s.tags.slice(0,3).map(t=>`<span class="tag">#${t}</span>`).join('')}</div>
+      </div>
+      <span class="ri-cat">${s.catLabel}</span>
+    </div>`).join('');
+}
+
+function buildStories(filter='all'){
+  const grid=document.getElementById('storyGrid'); if(!grid) return;
+  const list=filter==='all'?STORIES:STORIES.filter(s=>s.cat===filter);
+  grid.innerHTML=list.length?list.map(storyCardHTML).join(''):`<div class="empty-state" style="grid-column:1/-1"><div class="es-icon">📭</div><h3>No stories here yet</h3><p>Start writing your memories</p></div>`;
+}
+
+function buildGallery(){
+  const grid=document.getElementById('galleryGrid'); if(!grid) return;
+  grid.innerHTML=GALLERY_ITEMS.map(i=>`
+    <div class="gallery-item" onclick="showToast('📷 '+i.lbl,'')">
+      ${i.e}
+      <div class="gi-overlay"><span>${i.e}</span><span>${i.lbl}</span></div>
+    </div>`).join('');
+}
+
+function buildTimeline(){
+  const el=document.getElementById('timelineList'); if(!el) return;
+  el.innerHTML=TIMELINE_DATA.map(t=>`
+    <div class="timeline-item">
+      <div class="timeline-dot">${t.icon}</div>
+      <div class="timeline-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <div class="timeline-year">${t.year}</div>
+          <span style="font-size:11px;color:var(--accent);background:var(--glow);padding:3px 8px;border-radius:8px;border:1px solid var(--border);">${t.cat}</span>
+        </div>
+        <div class="timeline-title">${t.title}</div>
+        <div class="timeline-desc">${t.desc}</div>
+      </div>
+    </div>`).join('');
+}
+
+function buildMood(){
+  const chart=document.getElementById('moodChart');
+  if(chart) chart.innerHTML=MOOD_DATA.map(m=>`<div class="mood-bar" style="height:${m.level}%" data-day="${m.day}" title="${m.day}: ${m.level}%"></div>`).join('');
+
+  const dist=document.getElementById('moodDistrib');
+  if(dist){
+    const moods=[{e:'😁',lbl:'Happy',pct:42},{e:'😍',lbl:'Excited',pct:28},{e:'😌',lbl:'Peaceful',pct:18},{e:'😢',lbl:'Sad',pct:8},{e:'😡',lbl:'Angry',pct:4}];
+    dist.innerHTML=moods.map(m=>`<div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>${m.e} ${m.lbl}</span><span style="color:var(--accent);">${m.pct}%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${m.pct}%"></div></div>
+    </div>`).join('');
+  }
+
+  const log=document.getElementById('moodLog');
+  if(log){
+    const logs=[
+      {d:'Today',e:'😁',lbl:'Happy',note:'Great day, finished the project!'},
+      {d:'Yesterday',e:'😌',lbl:'Peaceful',note:'Evening walk by the river'},
+      {d:'Jun 6',e:'😍',lbl:'Excited',note:'Got selected for the conference'},
+      {d:'Jun 5',e:'😢',lbl:'Sad',note:'Missing family today'},
+      {d:'Jun 4',e:'😁',lbl:'Happy',note:'Friend visited from Pune'},
+    ];
+    log.innerHTML=logs.map(l=>`
+      <div class="mood-log-item">
+        <span style="font-size:24px;">${l.e}</span>
+        <div><div style="font-size:13px;font-weight:700;">${l.lbl}</div><div style="font-size:11px;color:var(--muted);">${l.note}</div></div>
+        <div class="mli-date">${l.d}</div>
+      </div>`).join('');
+  }
+}
+
+function buildGoals(){
+  const gg=document.getElementById('goalsGrid');
+  if(gg) gg.innerHTML=GOALS.map(g=>`
+    <div class="goal-card">
+      <div style="font-size:28px;margin-bottom:8px;">${g.icon}</div>
+      <div class="goal-title">${g.title}</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">${g.cat} · Deadline: ${g.deadline}</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${g.prog}%"></div></div>
+      <div class="goal-footer"><span>${g.prog}% complete</span><span>${100-g.prog}% to go</span></div>
+    </div>`).join('');
+
+  const ag=document.getElementById('achieveGrid');
+  if(ag) ag.innerHTML=ACHIEVEMENTS.map(a=>`
+    <div class="card" style="text-align:center;cursor:pointer;" onclick="showToast('🏆 '+a.title,'success')">
+      <div style="font-size:36px;margin-bottom:8px;">${a.icon}</div>
+      <div style="font-family:'Playfair Display',serif;font-size:13px;margin-bottom:4px;">${a.title}</div>
+      <div style="font-size:11px;color:var(--accent);">${a.year}</div>
+    </div>`).join('');
+}
+
+function buildAI(){
+  const grid=document.getElementById('aiGrid'); if(!grid) return;
+  const prompts={
+    writer:{label:'Memory / Topic',placeholder:'e.g. My first solo trip to Manali, January 2019, snowy mountains...'},
+    beautify:{label:'Your Rough Draft',placeholder:'Paste your rough story here...'},
+    title:{label:'Story Description',placeholder:'Describe your story in a few sentences...'},
+    grammar:{label:'Your Text',placeholder:'Paste text to correct...'},
+    voice:{label:'Describe Your Memory',placeholder:'e.g. It was a rainy evening in college, me and my friends...'},
+    translate:{label:'Text to Translate',placeholder:'Paste Hindi or English text here...'},
+    mood:{label:'Your Story',placeholder:'Paste your story for mood analysis...'},
+    summary:{label:'What to summarize?',placeholder:'e.g. My college years, my travel memories, my career journey...'},
+  };
+  const titles={
+    writer:'✍️ AI Story Writer',beautify:'✨ Story Beautifier',title:'💡 Title Generator',grammar:'🔤 Grammar Fix',
+    voice:'🎤 Voice to Story',translate:'🌐 Hindi ↔ English',mood:'🎭 Mood Analysis',summary:'📋 Memory Summary'
+  };
+  grid.innerHTML=AI_FEATURES.map(a=>`
+    <div class="ai-card" onclick="openAI('${a.action}','${a.title}','${prompts[a.action]?.label||'Input'}','${prompts[a.action]?.placeholder||''}')">
+      <div class="ai-icon">${a.icon}</div>
+      <h3>${a.title}</h3>
+      <p>${a.desc}</p>
+    </div>`).join('');
+}
+
+function buildLetters(){
+  const grid=document.getElementById('lettersGrid'); if(!grid) return;
+  grid.innerHTML=LETTERS.map((l,i)=>`
+    <div class="letter-card" onclick="${l.locked?`showToast('This letter opens on ${l.openDate}! 🔒','')`:''}" >
+      <div class="lc-to">${l.to}</div>
+      <div class="lc-title">✉️ ${l.date} — Open After ${l.openAfter}</div>
+      <div class="lc-open">${l.locked?'🔒 Sealed until '+l.openDate:'📖 Ready to Read'}</div>
+      ${l.locked?`<div class="lock-overlay"><div class="lock-icon">🔒</div><p>Opens: ${l.openDate}</p></div>`:`<div style="font-size:12px;color:var(--muted);margin-top:10px;font-style:italic;">"${l.preview}"</div>`}
+    </div>`).join('');
+}
+
+function buildFavorites(){
+  const qg=document.getElementById('quotesGrid');
+  if(qg) qg.innerHTML=QUOTES.map(q=>`
+    <div class="card" style="border-left:3px solid var(--accent);">
+      <div style="font-style:italic;line-height:1.7;font-size:13px;margin-bottom:8px;">"${q.q}"</div>
+      <div style="font-size:11px;color:var(--accent);">— ${q.attr}</div>
+    </div>`).join('');
+
+  const fsg=document.getElementById('favStoriesGrid');
+  if(fsg){
+    const favs=STORIES.filter(s=>s.fav);
+    fsg.innerHTML=favs.map(storyCardHTML).join('');
+  }
+}
+
+function buildBook(){
+  const el=document.getElementById('chaptersList'); if(!el) return;
+  const cats=['👶 Childhood','🏫 School Life','🎓 College Life','💼 Career','✈️ Travel','🏆 Achievements'];
+  el.innerHTML=cats.map((c,i)=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);">
+      <div><div style="font-size:13px;font-weight:700;">Chapter ${i+1}: ${c.split(' ').slice(1).join(' ')}</div><div style="font-size:11px;color:var(--muted);">${Math.floor(Math.random()*5)+1} stories</div></div>
+      <span style="font-size:20px;">${c.split(' ')[0]}</span>
+    </div>`).join('');
+}
+
+function buildStreak(){
+  const el=document.getElementById('streakRow'); if(!el) return;
+  const days=['S','M','T','W','T','F','S'];
+  const done=[1,2,3,4,5]; // Mon–Fri done
+  el.innerHTML=days.map((d,i)=>`<div class="streak-day ${done.includes(i)?'done':''} ${i===0?'today':''}">${d}</div>`).join('');
+}
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded', ()=>{
+  // Show menu toggle on mobile
+  if(window.innerWidth<=900){
+    document.getElementById('menuToggle').style.display='block';
+  }
+  window.addEventListener('resize',()=>{
+    document.getElementById('menuToggle').style.display=window.innerWidth<=900?'block':'none';
+  });
+
+  // Close notif on outside click
+  document.addEventListener('click', e=>{
+    if(!e.target.closest('#notifDropdown') && !e.target.closest('.notif-btn')){
+      document.getElementById('notifDropdown').classList.remove('show');
+    }
+  });
+
+  // Close modal on overlay click
+  document.querySelectorAll('.modal-overlay').forEach(m=>{
+    m.addEventListener('click', e=>{ if(e.target===m) m.classList.remove('show'); });
+  });
+});
+</script>
+</body>
+</html>
